@@ -1,8 +1,4 @@
 const D=window.SITE_DATA;
-const ready=D.subjects.flatMap(s=>s.chapters).filter(c=>c.status==="ready").length;
-const total=D.subjects.flatMap(s=>s.chapters).length;
-document.getElementById("stats").innerHTML=
- `<span>${D.subjects.length} Subjects</span><span>${total} Chapters Mapped</span><span>${ready} Ready Now</span><span>₹0 — Free</span>`;
 const grid=document.getElementById("subjectGrid");
 grid.innerHTML=D.subjects.map(s=>{
  const r=s.chapters.filter(c=>c.status==="ready").length;
@@ -21,7 +17,7 @@ function route(){
  <p class="code">${s.code} · D.Pharm 1st Year · ER-2020</p><p>${s.desc}</p>`+
  s.chapters.map(c=>`<div class="chapter"><div><b>Chapter ${c.n}:</b> ${c.title}
  ${c.note?`<br><span class="muted">${c.note}</span>`:""}</div>
- ${c.status==="ready"&&c.pdf?`<a class="btn" href="${c.pdf}" target="_blank" rel="noopener">Read Free PDF</a>`
+ ${c.status==="ready"&&c.pdf?`<span class="cta"><a class="btn" href="${c.pdf}" target="_blank" rel="noopener">Read Free PDF</a><a class="btn ghost" href="${c.pdf}" download>Download PDF</a></span>`
  :`<span class="badge coming-soon">Coming soon</span>`}</div>`).join("");
  view.scrollIntoView({behavior:"smooth"});
 }
