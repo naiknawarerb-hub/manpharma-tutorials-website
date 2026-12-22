@@ -60,3 +60,18 @@ create policy "admin manages note files" on storage.objects for all
 -- ADMIN-FIRST RULE: turn ON email confirmation in Supabase Auth settings and
 -- register manpharmatutorials@gmail.com before the site is shared publicly,
 -- so nobody else can claim the admin email.
+
+-- API table privileges (RLS policies above decide who can actually use them)
+grant select on public.subjects to anon, authenticated;
+grant select on public.chapters to anon, authenticated;
+grant insert, update, delete on public.subjects to authenticated;
+grant insert, update, delete on public.chapters to authenticated;
+grant select, insert on public.profiles to authenticated;
+grant select, insert, update, delete on public.progress to authenticated;
+grant select on public.audit_log to authenticated;
+
+-- Round-2: course/year/semester for future-proof uploads (run in Supabase SQL editor)
+alter table public.chapters add column if not exists course text default 'D.Pharm';
+alter table public.chapters add column if not exists year int default 1;
+alter table public.chapters add column if not exists semester text default 'Annual';
+alter table public.chapters add column if not exists subject_name text;

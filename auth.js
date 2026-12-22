@@ -9,10 +9,36 @@
   const logoutBtn = document.getElementById("logoutBtn");
   const subjectSel = document.getElementById("upSubject");
   const SITE = "https://manpharmatutorials.online";
-  if (subjectSel && window.SITE_DATA) {
-    subjectSel.innerHTML = window.SITE_DATA.subjects
-      .map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+  // Course / Year / Semester / Subject (future-proof upload taxonomy)
+  const courseSel = document.getElementById("upCourse");
+  const yearSel = document.getElementById("upYear");
+  const semSel = document.getElementById("upSemester");
+  const SUBJECTS = {
+    "D.Pharm|1": (window.SITE_DATA ? window.SITE_DATA.subjects.map(s => [s.id, s.name]) : []),
+    "D.Pharm|2": [["pharmacology","Pharmacology"],["community-pharmacy","Community Pharmacy and Management"],["biochemistry-clinical-pathology","Biochemistry and Clinical Pathology"],["pharmacotherapeutics","Pharmacotherapeutics"],["hospital-clinical-pharmacy","Hospital and Clinical Pharmacy"],["pharmacy-law-ethics","Pharmacy Law and Ethics"]],
+    "B.Pharm|1": [["pharmaceutical-chemistry-bpharm","Pharmaceutical Chemistry"],["pharmaceutics-bpharm","Pharmaceutics"],["pharmaceutical-analysis","Pharmaceutical Analysis"],["human-anatomy-physiology-bpharm","Human Anatomy and Physiology"]],
+    "B.Pharm|2": [["pharmacology-bpharm","Pharmacology"],["pharmacognosy-bpharm","Pharmacognosy"],["pharmaceutical-microbiology","Pharmaceutical Microbiology"],["physical-pharmaceutics","Physical Pharmaceutics"]],
+    "B.Pharm|3": [["pharmacology-advanced","Pharmacology (Advanced)"],["medicinal-chemistry","Medicinal Chemistry"],["pharmaceutical-jurisprudence","Pharmaceutical Jurisprudence"],["herbal-drug-technology","Herbal Drug Technology"]],
+    "B.Pharm|4": [["pharmacology-clinical","Clinical Pharmacology"],["pharmaceutical-biotechnology","Pharmaceutical Biotechnology"],["quality-assurance","Quality Assurance"],["pharmacy-practice","Pharmacy Practice"]]
+  };
+  function fillUploadOptions() {
+    if (!courseSel) return;
+    const course = courseSel.value;
+    const years = course === "D.Pharm" ? [1,2] : [1,2,3,4];
+    const curYear = Number(yearSel.value) || 1;
+    yearSel.innerHTML = years.map(y => `<option value="${y}">${y}${y===1?"st":y===2?"nd":y===3?"rd":"th"} Year</option>`).join("");
+    yearSel.value = years.includes(curYear) ? curYear : 1;
+    if (course === "D.Pharm") {
+      semSel.innerHTML = `<option value="Annual">Annual</option>`;
+    } else {
+      const base = (Number(yearSel.value)-1)*2;
+      semSel.innerHTML = [base+1, base+2].map(n => `<option value="Semester ${n}">Semester ${n}</option>`).join("");
+    }
+    const list = SUBJECTS[course+"|"+yearSel.value] || [];
+    subjectSel.innerHTML = list.map(([id,name]) => `<option value="${id}">${name}</option>`).join("")
+      + `<option value="custom">Other (type custom subject below)</option>`;
   }
+  if (courseSel) { courseSel.addEventListener("change", fillUploadOptions); yearSel.addEventListener("change", fillUploadOptions); fillUploadOptions(); }
   function show(text, ok) {
     msg.hidden = false;
     msg.textContent = text;
@@ -138,18 +164,29 @@
     if (file.size > 20 * 1024 * 1024) { out.textContent = "File is larger than 20 MB."; return; }
     const head = new Uint8Array(await file.slice(0, 5).arrayBuffer());
     if (String.fromCharCode(...head) !== "%PDF-") { out.textContent = "File is not a valid PDF."; return; }
-    const path = `${subjectSel.value}/${Date.now()}-${crypto.randomUUID()}.pdf`;
+    const custom = document.getElementById("upSubjectCustom").value.trim();
+    const subjectName = custom || subjectSel.options[subjectSel.selectedIndex].text;
+    const subjectId = custom ? custom.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") : subjectSel.value;
+    const course = courseSel.value, year = Number(yearSel.value), semester = semSel.value;
+    const path = `${course.replace(".","")}/year-${year}/${semester.replace(/\s+/g,"-").toLowerCase()}/${subjectId}/${Date.now()}-${crypto.randomUUID()}.pdf`;
     const up = await sb.storage.from("notes").upload(path, file, { contentType: "application/pdf" });
     if (up.error) { out.textContent = "Upload blocked: " + up.error.message; return; }
+    // Ensure subject row exists (admin-only write, enforced by RLS)
+    await sb.from("subjects").upsert({ id: subjectId, name: subjectName, year: year }, { onConflict: "id" });
     const ins = await sb.from("chapters").insert({
-      subject_id: subjectSel.value,
+      subject_id: subjectId, subject_name: subjectName,
+      course: course, year: year, semester: semester,
       number: Number(document.getElementById("upNumber").value),
       title: document.getElementById("upTitle").value.trim(),
       status: document.getElementById("upStatus").value,
       pdf_path: path
     });
-    out.textContent = ins.error ? "Saved file but chapter entry failed: " + ins.error.message
-                                 : "Chapter uploaded successfully.";
+    if (ins.error && /course|year|semester|subject_name|column/i.test(ins.error.message)) {
+      out.textContent = "Upload stopped: database needs the new course/year/semester columns. Run the Round-2 SQL from schema.sql in Supabase SQL Editor, then upload again. File was saved to storage but chapter entry was not created.";
+    } else {
+      out.textContent = ins.error ? "Saved file but chapter entry failed: " + ins.error.message
+                                   : `Chapter uploaded successfully (${course}, Year ${year}, ${semester}, ${subjectName}).`;
+    }
   });
   refresh();
 })();

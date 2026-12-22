@@ -12,7 +12,7 @@ window.SITE_DATA={
      "n": 1,
      "title": "History of the Profession of Pharmacy",
      "status": "ready",
-     "pdf": "notes/MANPHARMA-DPharm1-Pharmaceutics-Ch01-History-of-Pharmacy-v6.pdf",
+     "pdf": "notes/MANPHARMA-DPharm1-Pharmaceutics-Ch01-History-of-Pharmacy-v7.pdf",
      "note": "10 pages \u00b7 source-checked"
     },
     {
