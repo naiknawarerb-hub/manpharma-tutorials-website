@@ -6,19 +6,37 @@
 <link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="styles.css">
 </head><body>
 <header class="top"><a class="brand" href="#home"><img src="assets/logo.png" alt="MANPHARMA Tutorials logo"><span>MANPHARMA <small>Tutorials</small></span></a>
-<nav><a href="#subjects">Subjects</a><a href="#free">Free Guide</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#login" id="navLogin">Student Login</a><a href="#admin" id="navAdmin" hidden>Admin</a></nav></header>
+<nav><a href="#study">Study</a><a href="#subjects">Subjects</a><a href="#quiz">Quiz</a><a href="#free">Free Guide</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#login" id="navLogin">Student Login</a><a href="#admin" id="navAdmin" hidden>Admin</a></nav></header>
 
 <main id="home">
-<section class="hero">
-<img class="hero-logo" src="assets/logo.png" alt="">
+<section class="hero reveal">
+<div class="hero-text">
 <p class="pill">D.Pharm 1st Year · ER-2020 Syllabus · 100% Free Notes</p>
 <h1>Making pharmacy education <em>clear &amp; exam-winning</em></h1>
 <p class="sub">Chapter-wise PDF notes in simple English — mechanism first, bold important terms, tables, mnemonics, exam corner, one-page revision and MCQs in every chapter.</p>
-<div class="cta"><a class="btn" href="#subjects">Read Free Notes</a>
-<a class="btn ghost" href="https://www.instagram.com/manpharma_tutorials/" target="_blank" rel="noopener">Instagram @manpharma_tutorials</a></div>
+<div class="cta hero-cta"><a class="btn big" href="#study">Read Free Notes</a>
+<a class="btn ghost big" href="https://www.youtube.com/@manpharmatutorials" target="_blank" rel="noopener">▶ Watch Videos</a></div>
+<p class="hero-note">Free student login unlocks every ready chapter — read, download and print.</p>
+</div>
+<div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 320 260" role="img"><rect x="70" y="45" width="180" height="180" rx="18" fill="#fff" stroke="#0b6e4f" stroke-width="5"/><rect x="70" y="45" width="34" height="180" rx="17" fill="#0b6e4f"/><line x1="125" y1="85" x2="225" y2="85" stroke="#0b3d2e" stroke-width="9" stroke-linecap="round"/><line x1="125" y1="118" x2="225" y2="118" stroke="#b9d8c8" stroke-width="8" stroke-linecap="round"/><line x1="125" y1="148" x2="205" y2="148" stroke="#b9d8c8" stroke-width="8" stroke-linecap="round"/><line x1="125" y1="178" x2="215" y2="178" stroke="#e0a800" stroke-width="8" stroke-linecap="round"/><g transform="rotate(-35 245 60)"><rect x="205" y="42" width="82" height="36" rx="18" fill="#fff" stroke="#0b6e4f" stroke-width="5"/><path d="M246 42h23a18 18 0 0 1 0 36h-23z" fill="#e0a800"/></g><path d="M45 205c18-30 14-48 28-72l14 8c-10 18-8 34-18 52z" fill="#dff3e8" stroke="#0b6e4f" stroke-width="4"/><circle cx="58" cy="196" r="5" fill="#0b6e4f"/><circle cx="70" cy="178" r="4" fill="#e0a800"/><path d="M238 225l14-14 14 14-14 14z" fill="#0b6e4f"/></svg>
+<img class="hero-logo" src="assets/logo.png" alt="">
+</div>
 </section>
 
-<section id="subjects"><h2>Choose Your Subject</h2>
+<section id="study" class="study-band reveal"><h2>Start Studying</h2>
+<p class="muted">Pick your path. Notes stay free — a free student login simply unlocks reading and downloading.</p>
+<div class="grid study-grid">
+<article class="card study-card green"><div class="study-icon" aria-hidden="true">📗</div><h3>D.Pharm Notes</h3><p>1st Year chapter-wise notes for all 5 ER-2020 subjects, released chapter by chapter as they are checked.</p><a class="btn" href="#subjects">Open D.Pharm Subjects</a></article>
+<article class="card study-card gold"><div class="study-icon" aria-hidden="true">📘</div><h3>B.Pharm Notes</h3><p>Same teacher, same exam-focused format for B.Pharm — honestly marked until the first chapters are ready.</p><span class="badge coming-soon">Coming soon</span></article>
+<article class="card study-card teal" id="quiz"><div class="study-icon" aria-hidden="true">🧠</div><h3>Quiz Time</h3><p>Test yourself before the exam. Try this Chapter 1 question:</p>
+<p class="quiz-q"><b>Who is known as the Father of Pharmacy Education in India?</b></p>
+<div class="quiz-options"><button type="button" class="quiz-opt" data-correct="0">Prafulla Chandra Ray</button><button type="button" class="quiz-opt" data-correct="1">Prof. M. L. Schroff</button><button type="button" class="quiz-opt" data-correct="0">Dr. B. Mukherji</button></div>
+<p class="quiz-result" id="quizResult" aria-live="polite"></p>
+<p class="muted">Full chapter quizzes: coming soon. Every notes PDF already carries 10 MCQs with an answer key.</p></article>
+</div></section>
+
+<section id="subjects" class="reveal"><h2>D.Pharm 1st Year Subjects</h2>
 <p class="muted">Honest status on every chapter. A chapter shows <b>Ready</b> only when its notes are finished and checked.</p>
 <div class="grid" id="subjectGrid"></div>
 <div class="card soon"><h3>D.Pharm 2nd Year &amp; B.Pharm</h3><p>Coming soon, in the same format. Follow on Instagram for launch updates.</p></div>
@@ -26,12 +44,12 @@
 
 <section id="subjectView" hidden></section>
 
-<section id="free" class="band"><h2>Free Guide: 5 AI Pharma Careers</h2>
+<section id="free" class="band reveal"><h2>Free Guide: 5 AI Pharma Careers</h2>
 <p>Comment <b>PHARMAAI</b> on our Instagram reel and the free 2-page guide comes to your DM.</p>
 <a class="btn" href="https://www.instagram.com/manpharma_tutorials/" target="_blank" rel="noopener">Get it on Instagram</a>
 <a class="btn ghost" href="https://www.youtube.com/@manpharmatutorials" target="_blank" rel="noopener">YouTube @manpharmatutorials</a></section>
 
-<section><h2>Why MANPHARMA Tutorials?</h2>
+<section class="why-band reveal"><h2>Why MANPHARMA Tutorials?</h2>
 <p class="muted">Most notes sites give you anonymous, copied PDFs with no teacher, no system and no accountability. MANPHARMA Tutorials is built on the opposite principle — every chapter is prepared, checked and released by a qualified pharmacy teacher, in one fixed exam-focused format.</p>
 <div class="grid">
 <div class="card"><h3>1. A Qualified Teacher, Not an Anonymous PDF</h3><p><b>What you get:</b> notes prepared by Raman Bhaskar Naiknaware, M.Pharm in Pharmacology and former Assistant Professor of Pharmacology. <b>Why it matters:</b> a named teacher stands behind every chapter, so accuracy is a responsibility — not a download count.</p></div>
@@ -44,7 +62,7 @@
 <div class="card"><h3>8. Free, Downloadable, Verified Original</h3><p><b>What you get:</b> notes free to read, download and print, each carrying a MANPHARMA Tutorials watermark and QR code. <b>Why it matters:</b> you can confirm any copy is the genuine, current version from manpharmatutorials.online.</p></div>
 </div></section>
 
-<section id="about"><h2>About Your Teacher</h2>
+<section id="about" class="about-band reveal"><h2>About Your Teacher</h2>
 <ul>
 <li><b>Name:</b> Raman Bhaskar Naiknaware</li>
 <li><b>Qualification:</b> M.Pharm in Pharmacology</li>
@@ -69,11 +87,11 @@
 </ul>
 <p><b>Vision:</b> making pharmacy education clear and exam-winning.</p></section>
 
-<section id="faq"><h2>FAQ</h2>
+<section id="faq" class="reveal"><h2>FAQ</h2>
 <details><summary>Are the notes really free? Will they stay free?</summary><p>Yes. Chapter notes on MANPHARMA Tutorials are free to read, download and print, and the notes on this website will stay free. There is no checkout, no countdown and no hidden charge for notes. If a separate paid course is ever launched in future, it will be clearly labelled as paid — free notes will not quietly become paid.</p></details>
 <details><summary>Which syllabus and subjects do the notes follow?</summary><p>D.Pharm 1st Year, ER-2020 (ER20) syllabus. The five subjects are Pharmaceutics (ER20-11T), Pharmaceutical Chemistry (ER20-12T), Pharmacognosy (ER20-13T), Human Anatomy &amp; Physiology (ER20-14T) and Social Pharmacy (ER20-15T). Chapter order follows the official syllabus, and the subject code is shown on every subject card.</p></details>
 <details><summary>Can I download and print the notes?</summary><p>Yes. Every ready chapter has a <b>Read Free PDF</b> button and a <b>Download PDF</b> button. You may save the PDF on your phone and print it for your personal study. Please do not re-upload, resell or share the PDFs as your own work — instead, share the website link so your friends get the latest version.</p></details>
-<details><summary>Do I need an account to read the notes?</summary><p>No. You can read and download free notes without an account. A free student account only adds personal features like bookmarks and progress tracking as they roll out, and it helps us understand how many students we are serving.</p></details>
+<details><summary>Do I need an account to read the notes?</summary><p>Yes — reading and downloading notes needs a free student account, so we know how many real students we are serving and can keep the notes free. Creating the account takes a minute: email, password and your course. Browsing subjects and chapter lists needs no account.</p></details>
 <details><summary>A chapter shows “Coming soon”. When will it arrive?</summary><p>Chapters are released one by one, in syllabus order within each subject, only after the notes are written and checked. We would rather release one correct chapter than five rushed ones. Follow @manpharma_tutorials on Instagram — every new chapter release is announced there.</p></details>
 <details><summary>What is inside every chapter PDF?</summary><p>One fixed format in every chapter: chapter map, learning outcomes, core notes with bold exam terms, tables and mnemonics, an Exam Corner with 2, 5 and 10-mark questions, a one-page revision checklist, 10 MCQs with an answer key, and a mind map.</p></details>
 <details><summary>Are the notes in Hindi or English?</summary><p>The notes are written in simple English, because your exam answers are written in English. The explanations are designed for students who think in Hindi or Marathi — simple sentences, exact technical terms, and mnemonics that are easy to recall.</p></details>
@@ -81,14 +99,16 @@
 <details><summary>When will D.Pharm 2nd Year and B.Pharm notes come?</summary><p>They are honestly marked “Coming soon”. D.Pharm 1st Year comes first, chapter by chapter; 2nd Year and B.Pharm will follow in the same format after that. No fake dates — releases are announced on Instagram when they are ready.</p></details>
 <details><summary>I found a mistake in the notes. What should I do?</summary><p>Please tell us on Instagram @manpharma_tutorials with the subject, chapter and page. Notes are source-checked before release, but if something slipped through, we will correct it and update the PDF version.</p></details></section>
 
-<section id="login" class="card auth"><h2>Student Login</h2>
+<section id="login" class="card auth reveal"><div class="auth-head"><img src="assets/logo.png" alt=""><div><h2>Student Login</h2><p class="muted">Free forever · unlocks all ready notes</p></div></div>
 <p class="muted" id="authStatus">Login to read free notes, save bookmarks and track progress.</p>
 <p id="authMsg" role="alert" aria-live="polite" hidden></p>
-<form id="authForm"><label>Email<input type="email" id="authEmail" required autocomplete="email"></label>
-<label>Password<input type="password" id="authPassword" required minlength="6" autocomplete="current-password"></label>
-<div class="cta"><button class="btn" type="submit">Login</button>
-<button class="btn ghost" type="button" id="registerBtn">Create Free Account</button>
-<button class="btn ghost" type="button" id="resetBtn">Forgot Password</button></div></form>
+<form id="authForm"><label>Email<input type="email" id="authEmail" required autocomplete="email" placeholder="you@example.com"></label>
+<label>Password<input type="password" id="authPassword" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label>
+<label>Your course (for new accounts)<select id="authCourse"><option value="D.Pharm">D.Pharm</option><option value="B.Pharm">B.Pharm</option><option value="Other">Other</option></select></label>
+<label class="consent"><input type="checkbox" id="authConsent"> <span>I agree to the <a href="#legal">Privacy Policy</a> — MANPHARMA Tutorials may store my email, course and which chapters I read/download, only to run the free student service. My data is never sold.</span></label>
+<div class="auth-actions"><button class="btn auth-primary" type="submit">Login</button>
+<button class="btn ghost auth-secondary" type="button" id="registerBtn">Create Free Account</button>
+<button class="link-btn" type="button" id="resetBtn">Forgot Password?</button></div></form>
 <button class="btn ghost" id="logoutBtn" hidden>Logout</button></section>
 
 <section id="admin" class="card auth" hidden><h2>Admin Panel</h2>
@@ -106,14 +126,14 @@
 <button class="btn" type="submit">Upload Chapter</button></form>
 <p id="adminStatus" class="muted"></p></section>
 
-<section id="legal"><h2>Privacy &amp; Terms</h2>
+<section id="legal" class="reveal"><h2>Privacy &amp; Terms</h2>
 <details><summary>Privacy Policy</summary>
-<p><b>What we collect.</b> If you create a free student account, we collect your email address and a securely hashed password (handled by our login provider — we never see or store your plain password). If you use student features, we store your bookmarks and chapter progress linked to your account. If you only read or download notes without an account, we do not ask for any personal details.</p>
-<p><b>Why we collect it.</b> Your email is used to create and secure your account, confirm your registration, and let you reset your password. Bookmarks and progress exist only to make studying easier for you. We do not use your data for advertising profiles.</p>
+<p><b>What we collect.</b> When you create a free student account — with your consent, given by ticking the consent box on the signup form — we collect your email address, your course (D.Pharm / B.Pharm / Other), and a securely hashed password (handled by our login provider — we never see or store your plain password). When you read or download a chapter while logged in, we record that event (chapter, read/download, date and time) linked to your account. If you use student features, we also store your bookmarks and chapter progress. Browsing the site without an account collects no personal details.</p>
+<p><b>Why we collect it.</b> Your email creates and secures your account, confirms your registration, and lets you reset your password. Course and chapter read/download records tell us how many real students we serve and which chapters students actually use, so we can plan new notes and keep them free. We collect the minimum needed, we do not build advertising profiles, and <b>we never sell student data</b>.</p>
 <p><b>Who processes it.</b> Accounts, database and note files are hosted with Supabase; the website is delivered through Cloudflare. These providers process data only to run the service. <b>We do not sell student data</b> to anyone, and we do not share it with third parties for marketing.</p>
-<p><b>Cookies and local storage.</b> The site uses your browser's local storage only to keep you logged in between visits. We do not use advertising or cross-site tracking cookies.</p>
+<p><b>Cookies and local storage.</b> The site uses your browser's local storage only to keep you logged in between visits and to remember that you dismissed the welcome popup. We do not use advertising or cross-site tracking cookies.</p>
 <p><b>Students and children.</b> MANPHARMA Tutorials is made for pharmacy students. If you are under 18, please use the site with a parent or guardian's knowledge, and do not share personal details beyond your email.</p>
-<p><b>Your choices.</b> You can ask us to delete your account and its data at any time — message us on Instagram @manpharma_tutorials or email manpharmatutorials@gmail.com from your registered email, and we will delete the account data. You can also simply stop using the account; free notes remain readable without one.</p>
+<p><b>Your choices.</b> You can ask us to delete your account and its data at any time — message us on Instagram @manpharma_tutorials or email manpharmatutorials@gmail.com from your registered email, and we will delete the account data. You can also simply stop using the account; your access to notes simply ends with the account.</p>
 <p><b>Changes.</b> If this policy changes, the updated version will be posted on this page. Continued use of the site after a change means you accept the updated policy.</p></details>
 <details><summary>Terms of Use</summary>
 <p><b>Free notes for personal study.</b> Chapter notes on MANPHARMA Tutorials are free for your personal study. You may read, download and print them for yourself.</p>
@@ -123,6 +143,16 @@
 <p><b>Service changes.</b> Chapters are added over time and features may change. Free notes already released will remain free; any future paid offering would be separate and clearly labelled before you pay anything.</p></details></section>
 </main>
 
+<div class="popup-backdrop" id="launchPopup" hidden>
+<div class="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+<button class="popup-close" id="popupClose" type="button" aria-label="Close popup">×</button>
+<img src="assets/logo.png" alt="" class="popup-logo">
+<p class="pill">100% Free · D.Pharm 1st Year</p>
+<h2 id="popupTitle">Free D.Pharm Notes</h2>
+<p>Chapter-wise ER-2020 notes with mnemonics, exam corner and MCQs. Create a free student account to read and download every ready chapter.</p>
+<div class="auth-actions"><a class="btn auth-primary" href="#login" id="popupLogin">Login / Create Free Account</a>
+<button class="link-btn" type="button" id="popupLater">Later</button></div>
+</div></div>
 <footer><img src="assets/logo.png" alt=""><p><b>MANPHARMA Tutorials</b> · manpharmatutorials.online</p>
 <p><a href="https://www.instagram.com/manpharma_tutorials/">Instagram</a> · <a href="https://www.youtube.com/@manpharmatutorials">YouTube</a> · <a href="#faq">FAQ</a></p>
 </footer>
