@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MANPHARMA Tutorials — Free D.Pharm Notes</title>
+<meta name="description" content="Free D.Pharm 1st Year chapter-wise notes. Mechanism first, mnemonics, exam corner and MCQs. Making pharmacy education clear and exam-winning.">
+<link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="top"><a class="brand" href="#home"><img src="assets/logo.png" alt="MANPHARMA Tutorials logo"><span>MANPHARMA <small>Tutorials</small></span></a>
+<nav><a href="#subjects">Subjects</a><a href="#free">Free Guide</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#login" id="navLogin">Student Login</a><a href="#admin" id="navAdmin" hidden>Admin</a></nav></header>
+
+<main id="home">
+<section class="hero">
+<img class="hero-logo" src="assets/logo.png" alt="">
+<p class="pill">D.Pharm 1st Year · ER-2020 Syllabus · 100% Free Notes</p>
+<h1>Making pharmacy education <em>clear &amp; exam-winning</em></h1>
+<p class="sub">Chapter-wise PDF notes in simple English — mechanism first, bold important terms, tables, mnemonics, exam corner, one-page revision and MCQs in every chapter.</p>
+<div class="cta"><a class="btn" href="#subjects">Read Free Notes</a>
+<a class="btn ghost" href="https://www.instagram.com/manpharma_tutorials/" target="_blank" rel="noopener">Instagram @manpharma_tutorials</a></div>
+<div class="stats" id="stats"></div>
+</section>
+
+<section id="subjects"><h2>Choose Your Subject</h2>
+<p class="muted">Honest status on every chapter. A chapter shows <b>Ready</b> only when its notes are finished and checked.</p>
+<div class="grid" id="subjectGrid"></div>
+<div class="card soon"><h3>D.Pharm 2nd Year &amp; B.Pharm</h3><p>Coming soon, in the same format. Follow on Instagram for launch updates.</p></div>
+</section>
+
+<section id="subjectView" hidden></section>
+
+<section id="free" class="band"><h2>Free Guide: 5 AI Pharma Careers</h2>
+<p>Comment <b>PHARMAAI</b> on our Instagram reel and the free 2-page guide comes to your DM.</p>
+<a class="btn" href="https://www.instagram.com/manpharma_tutorials/" target="_blank" rel="noopener">Get it on Instagram</a>
+<a class="btn ghost" href="https://www.youtube.com/@manpharmatutorials" target="_blank" rel="noopener">YouTube @manpharmatutorials</a></section>
+
+<section><h2>Why MANPHARMA Tutorials?</h2><div class="grid">
+<div class="card"><h3>Mechanism First</h3><p>Understand the idea first, then the definition sticks by itself.</p></div>
+<div class="card"><h3>Mnemonics + Tables</h3><p>Hard lists become one line you can recall in the exam hall.</p></div>
+<div class="card"><h3>Exam Corner</h3><p>2, 5 and 10-mark questions with every chapter, plus 10 MCQs.</p></div>
+<div class="card"><h3>Source-Checked</h3><p>Every chapter is checked against the syllabus and standard sources before release.</p></div>
+</div></section>
+
+<section id="about"><h2>About Your Teacher</h2>
+<p><b>Raman Bhaskar Naiknaware</b> — M.Pharm in Pharmacology, former Assistant Professor of Pharmacology, now working in US healthcare RCM. MANPHARMA Tutorials is built for students who think in Hindi but write exams in English: simple language, exact technical terms, no shortcuts on accuracy.</p></section>
+
+<section id="faq"><h2>FAQ</h2>
+<details><summary>Are the notes really free?</summary><p>Yes. Chapter notes on this website are free to read and download. No checkout, no countdown.</p></details>
+<details><summary>Which syllabus do the notes follow?</summary><p>D.Pharm ER-2020 (ER20) syllabus, subject codes shown on every subject card.</p></details>
+<details><summary>A chapter shows “Coming soon”. When will it arrive?</summary><p>Chapters are released one by one after checking. Follow @manpharma_tutorials on Instagram for each release.</p></details>
+<details><summary>How do I ask a doubt?</summary><p>Message us on Instagram @manpharma_tutorials.</p></details></section>
+
+<section id="login" class="card auth"><h2>Student Login</h2>
+<p class="muted" id="authStatus">Login to read free notes, save bookmarks and track progress.</p>
+<form id="authForm"><label>Email<input type="email" id="authEmail" required autocomplete="email"></label>
+<label>Password<input type="password" id="authPassword" required minlength="8" autocomplete="current-password"></label>
+<div class="cta"><button class="btn" type="submit">Login</button>
+<button class="btn ghost" type="button" id="registerBtn">Create Free Account</button>
+<button class="btn ghost" type="button" id="resetBtn">Forgot Password</button></div></form>
+<button class="btn ghost" id="logoutBtn" hidden>Logout</button></section>
+
+<section id="admin" class="card auth" hidden><h2>Admin Panel</h2>
+<p class="muted">Only the allowlisted admin email can publish. Server-side rules enforce this — this page alone grants nothing.</p>
+<form id="uploadForm"><label>Subject<select id="upSubject"></select></label>
+<label>Chapter title<input id="upTitle" required maxlength="120"></label>
+<label>Chapter number<input id="upNumber" type="number" min="1" max="99" required></label>
+<label>Notes PDF (PDF only, max 20 MB)<input id="upFile" type="file" accept="application/pdf" required></label>
+<label>Status<select id="upStatus"><option value="draft">Draft (hidden)</option><option value="published">Published</option></select></label>
+<button class="btn" type="submit">Upload Chapter</button></form>
+<p id="adminStatus" class="muted"></p></section>
+
+<section id="legal"><h2>Privacy &amp; Terms</h2>
+<details><summary>Privacy Policy</summary><p>We collect only your email to run your student account. We do not sell student data. Notes are free study support; confirm with your official syllabus and textbook.</p></details>
+<details><summary>Terms of Use</summary><p>Free notes are for personal study. Do not re-upload or sell MANPHARMA Tutorials notes. Accounts that abuse the service may be removed.</p></details></section>
+</main>
+
+<footer><img src="assets/logo.png" alt=""><p><b>MANPHARMA Tutorials</b> · manpharmatutorials.online</p>
+<p><a href="https://www.instagram.com/manpharma_tutorials/">Instagram</a> · <a href="https://www.youtube.com/@manpharmatutorials">YouTube</a> · <a href="#faq">FAQ</a></p>
+<p class="muted">Notes are for study support. Always confirm with your official syllabus and textbook.</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="data.js"></script><script src="app.js"></script><script src="auth.js"></script>
+</body></html>
